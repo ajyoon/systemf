@@ -556,6 +556,35 @@ close() =======================================================================
   Call close()
   %
 
+close() =======================================================================
+
+  Move to cell 51
+  >>>
+
+  Close the opened file
+
+  The current cell is 51
+  The source file descriptor is in cell 55
+
+  Zero all cells 51 to 54
+  [-]>[-]>[-]>[-]<<<
+
+  +++ >  close():   3
+  +   >  Arg count: 1
+
+  Arg 1: int fd
+  (0) > Arg type: 0
+  +     Arg len:  1
+  (Arg value is already filled in)
+  <<<
+
+  Call close()
+  %
+
+  Move back to cell 48
+  <<<
+
+
 Clean up and prepare to loop back to listen() =================================
 
   >>>>>>>>>>>>>>>>>>[>]>>[-]<<<[[-]<]
