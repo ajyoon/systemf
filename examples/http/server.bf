@@ -563,10 +563,10 @@ close() =======================================================================
 
   Close the opened file
 
-  The current cell is 49
-  The source file descriptor is in cell 53
+  The current cell is 51
+  The source file descriptor is in cell 55
 
-  Zero all cells 49 to 52
+  Zero all cells 51 to 54
   [-]>[-]>[-]>[-]<<<
 
   +++ >  close():   3
