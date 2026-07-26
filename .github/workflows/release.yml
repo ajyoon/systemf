@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
 
       - name: Install build dependencies
         run: sudo apt-get update && sudo apt-get install -y make nasm
@@ -35,7 +35,7 @@ jobs:
           tar -czvf systemf-ubuntu.tar.gz -C dist bin
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7
         with:
           name: systemf-ubuntu
           path: systemf-ubuntu.tar.gz
@@ -51,7 +51,7 @@ jobs:
         run: apt-get update && apt-get install -y git make nasm build-essential
 
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
 
       - name: Build project
         run: make clean build
@@ -62,7 +62,7 @@ jobs:
           cp -r bin dist/
           tar -czvf systemf-debian.tar.gz -C dist bin
       - name: Upload artifact
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7
         with:
           name: systemf-debian
           path: systemf-debian.tar.gz
@@ -78,7 +78,7 @@ jobs:
         run: pacman -Syu --noconfirm git make nasm
 
       - name: Checkout code
-        uses: actions/checkout@v7.0.1
+        uses: actions/checkout@v7
 
       - name: Build project
         run: make clean build
@@ -90,7 +90,7 @@ jobs:
           tar -czvf systemf-arch.tar.gz -C dist bin
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v7.0.1
+        uses: actions/upload-artifact@v7
         with:
           name: systemf-arch
           path: systemf-arch.tar.gz
@@ -102,11 +102,11 @@ jobs:
     needs: [build-arch, build-debian, build-ubuntu]
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v8.0.1
+        uses: actions/download-artifact@v8
         with:
           path: artifacts
       - name: Upload Release Assets
-        uses: softprops/action-gh-release@v3.0.2
+        uses: softprops/action-gh-release@v3
         with:
           files: |
             artifacts/systemf-arch/systemf-arch.tar.gz
